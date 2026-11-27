@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyVerse – Learn Smarter, Class 1–12</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7ff;--card:#fff;--tx:#0f172a;--mu:#5b6478;--ac:#5b5bf0;--ac2:#06b6d4;--bd:#e2e8f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#070b18;--card:#0f1630;--tx:#e8ecff;--mu:#93a0c4;--ac:#7c7cff;--ac2:#22d3ee;--bd:#1f2a52}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#070b18;--card:#0f1630;--tx:#e8ecff;--mu:#93a0c4;--ac:#7c7cff;--ac2:#22d3ee;--bd:#1f2a52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 5vw;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:800;font-size:1.2rem;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.right{display:flex;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer}
+.btn{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0;padding:12px 22px;border-radius:14px;font-weight:700}
+.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 12px;border-radius:10px}
+.aibtn{position:relative;padding:8px 14px;font-size:.9rem;animation:pulse 2.4s infinite}
+.aibtn i{position:absolute;top:-8px;right:-6px;background:#f43f5e;font-style:normal;font-size:.6rem;padding:2px 6px;border-radius:99px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 50%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
+main{max-width:1000px;margin:auto;padding:30px 5vw 60px;min-height:70vh}
+.view{display:none;animation:in .4s ease}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:60px 0 30px;position:relative}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:0 0 14px;line-height:1.1}
+.hero p{color:var(--mu);max-width:520px;margin:0 auto 26px}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;z-index:-1;animation:fl 8s ease-in-out infinite}
+.o1{width:220px;height:220px;background:var(--ac);left:5%;top:20px}.o2{width:200px;height:200px;background:var(--ac2);right:5%;top:80px;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(30px)}}
+.big{font-size:1.1rem;padding:16px 34px}
+h2{margin:0 0 6px}.mu{color:var(--mu)}
+.back{margin-bottom:14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{padding:8px 18px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.pill.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;transition:.2s}
+.tile{cursor:pointer;text-align:center;font-weight:600}
+.tile:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 25%,transparent)}
+.tile .e{font-size:1.8rem;display:block}.tile small{display:block;color:var(--mu);font-weight:400}
+.chap{display:flex;align-items:center;gap:12px;cursor:pointer;margin:8px 0;padding:14px 16px}
+.chap:hover{border-color:var(--ac)}.chap b{color:var(--ac);min-width:28px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:30px}
+.ad{border:1px dashed var(--bd);color:var(--mu);text-align:center;padding:22px;border-radius:12px;font-size:.8rem;margin:24px 0 0}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:40;background:var(--card);border-left:1px solid var(--bd);transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px))}
+#panel.open{transform:none}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.m{padding:9px 13px;border-radius:14px;max-width:88%;font-size:.92rem;white-space:pre-wrap}
+.bot{background:color-mix(in srgb,var(--ac) 16%,transparent);align-self:flex-start}.me{background:var(--ac);color:#fff;align-self:flex-end}
+.row{display:flex;gap:8px;margin-top:8px}
+input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.rd{position:fixed;inset:0;z-index:50;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}.rd.on{display:flex}.rc{background:var(--card);border-radius:18px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:22px}.rc h3{margin:14px 0 6px;color:var(--ac)}.rc h2{margin:10px 0}.key{background:color-mix(in srgb,var(--ac) 12%,transparent);border-left:4px solid var(--ac);padding:8px 12px;border-radius:8px;margin:8px 0}.rc table{border-collapse:collapse;width:100%;font-size:.9rem}.rc td,.rc th{border:1px solid var(--bd);padding:6px 8px;text-align:left}.tag{font-size:.72rem;color:var(--ac2);font-weight:600}.gi{display:flex;gap:14px;margin:8px 0;padding:14px 16px;align-items:baseline}.gk{color:var(--ac);min-width:96px}.hide{filter:blur(7px);cursor:pointer;user-select:none}.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.lk{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;color:var(--tx);text-decoration:none;background:none;font:inherit;cursor:pointer}.lk:hover{border-color:var(--ac)}.lk small{display:block;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:24px 5vw}footer a{color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" onclick="go('home')">✦ StudyVerse</div>
+<div class="right"><button class="ghost" id="th" aria-label="Toggle theme">🌓</button>
+<button class="btn aibtn" onclick="openChat()">✨ Ask AI Tutor<i>NEW</i></button></div>
+</header>
+
+<main>
+<div class="view on" id="home"><div class="hero"><div class="orb o1"></div><div class="orb o2"></div>
+<h1>Study smarter with <span class="logo">AI</span></h1>
+<p>Free chapters, notes and an AI tutor for CBSE &amp; ICSE students from Class 1 to 12.</p>
+<div class="cta"><button class="btn big" onclick="go('cls')">Start learning →</button><button class="ghost big" onclick="go('notes')">📝 Notes</button><button class="ghost big" onclick="go('gk')">🌍 GK Corner</button></div></div>
+<div class="feat"><div class="card">📚 <b>All classes</b><br><span class="mu">Class 1 to 12, CBSE and ICSE.</span></div>
+<div class="card">🤖 <b>AI tutor</b><br><span class="mu">Ask doubts any time.</span></div>
+<div class="card">🆓 <b>Free forever</b><br><span class="mu">No sign-up needed.</span></div></div></div>
+
+<div class="view" id="cls"><button class="ghost back" onclick="go('home')">← Back</button>
+<h2>Choose your class</h2><p class="mu">First pick your board, then your class.</p>
+<div class="pills" id="boards"></div><div class="grid" id="classes"></div></div>
+
+<div class="view" id="sub"><button class="ghost back" onclick="go('cls')">← Back</button>
+<h2 id="subT"></h2><p class="mu">Pick a subject.</p><div class="grid" id="subs"></div>
+<div class="ad">Ad slot – Google AdSense unit</div></div>
+
+<div class="view" id="chp"><button class="ghost back" onclick="go('sub')">← Back</button>
+<h2 id="chpT"></h2><p class="mu">Tap a chapter for notes, PDFs, videos and the AI tutor.</p><div id="chaps"></div>
+<div class="ad">Ad slot – Google AdSense unit</div></div>
+<div class="view" id="notes"><button class="ghost back" onclick="go('home')">← Back</button><h2>📝 Notes Library</h2><p class="mu">Quick, exam-ready notes. Tap one to read.</p><div class="grid" id="ng" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div></div>
+<div class="view" id="gk"><button class="ghost back" onclick="go('home')">← Back</button><h2>🌍 General Knowledge Corner</h2><p class="mu">Dates, treaties and terms for GK Olympiads. Turn on practice mode to test yourself.</p><div class="pills" id="gtabs"></div><div class="row"><input id="gq" placeholder="Search (e.g. 1857, Plassey, Diwani)" oninput="drawGk()"><button class="ghost" onclick="pm=!pm;this.textContent=pm?'Practice: ON':'Practice: OFF';drawGk()">Practice: OFF</button></div><div id="gl" style="margin-top:10px"></div><div class="ad">Ad slot – Google AdSense unit</div></div>
+</main>
+<div class="rd" id="rd" onclick="if(event.target==this)this.classList.remove('on')"><div class="rc"><button class="ghost" onclick="rd.classList.remove('on')">✕ Close</button><div id="rb"></div></div></div>
+
+<footer><a href="/about.html">About</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/contact.html">Contact</a><br>© 2026 StudyVerse. Not affiliated with CBSE or CISCE.</footer>
+
+<aside id="panel"><div class="ph"><b>✨ AI Study Buddy</b><button class="ghost" onclick="closeChat()">✕</button></div>
+<div id="log"><div class="m bot">Hi! I’m your study buddy. Ask me anything about your chapters.</div></div>
+<div class="row"><input id="in" placeholder="Ask a doubt…"><button class="btn" id="sd">Send</button></div></aside>
+
+<script>
+// ===== Backend URL (api/chat.js calls Google Gemini). Keep '/api/chat' when deployed on Vercel =====
+const API_URL='/api/chat';
+const $=s=>document.querySelector(s);
+let board='CBSE',cls=9,subj='',chap='',hist=[];
+const E={English:'📖',Maths:'➗',Hindi:'🇮🇳',EVS:'🌱',Science:'🔬',Physics:'⚛️',Chemistry:'🧪',Biology:'🧬','Social Science':'🌍',History:'🏛️','History & Civics':'🏛️',Geography:'🗺️',Computers:'💻','Computer Science':'💻',Economics:'📈',Accountancy:'🧾'};
+const CH={'10-Maths':['Real Numbers','Polynomials','Pair of Linear Equations in Two Variables','Quadratic Equations','Arithmetic Progressions','Triangles','Coordinate Geometry','Introduction to Trigonometry','Some Applications of Trigonometry','Circles','Areas Related to Circles','Surface Areas and Volumes','Statistics','Probability'],
+'10-Science':['Chemical Reactions and Equations','Acids, Bases and Salts','Metals and Non-metals','Carbon and its Compounds','Life Processes','Control and Coordination','How do Organisms Reproduce?','Heredity','Light – Reflection and Refraction','The Human Eye and the Colourful World','Electricity','Magnetic Effects of Electric Current','Our Environment']};
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#'+v).classList.add('on');scrollTo({top:0,behavior:'smooth'});
+ if(v=='cls')drawCls();if(v=='notes')drawNotes();if(v=='gk')drawGk();if(v=='sub')drawSub();if(v=='chp')drawChp()}
+function drawCls(){$('#boards').innerHTML='';['CBSE','ICSE'].forEach(b=>{const p=document.createElement('button');p.className='pill'+(b==board?' on':'');p.textContent=b;p.onclick=()=>{board=b;drawCls()};$('#boards').appendChild(p)});
+ $('#classes').innerHTML='';for(let i=1;i<=12;i++){const d=document.createElement('div');d.className='card tile';d.innerHTML='<span class="e">'+(i<=5?'🎒':i<=8?'📓':i<=10?'📐':'🎓')+'</span>Class '+i+'<small>'+(i<=5?'Primary':i<=8?'Middle':i<=10?'Secondary':'Senior')+'</small>';d.onclick=()=>{cls=i;go('sub')};$('#classes').appendChild(d)}}
+function subjects(){
+ if(cls<=5)return['English','Maths','Hindi','EVS','Computers'];
+ if(cls<=8)return['English','Maths','Hindi','Physics','Chemistry','Biology','History & Civics','Geography','Computers'];
+ if(cls<=10)return board=='CBSE'?['English','Maths','Hindi','Science','Social Science','Computers']:['English','Maths','Physics','Chemistry','Biology','History & Civics','Geography','Computers'];
+ return['Physics','Chemistry','Maths','Biology','English','Computer Science','Economics','Accountancy'];}
+function drawSub(){$('#subT').textContent=board+' · Class '+cls;$('#subs').innerHTML='';
+ subjects().forEach(s=>{const d=document.createElement('div');d.className='card tile';d.innerHTML='<span class="e">'+(E[s]||'📘')+'</span>'+s;d.onclick=()=>{subj=s;go('chp')};$('#subs').appendChild(d)})}
+const T=[
+['Maths',1,1,'Numbers 1–50|Numbers 51–100|Shapes and Patterns|Addition|Subtraction|Measurement|Time and Money|Data Handling'],
+['Maths',2,2,'Numbers up to 100|Addition and Subtraction|Multiplication Tables 2, 5, 10|Shapes and Space|Measurement|Time and Calendar|Money'],
+['Maths',3,3,'Numbers up to 1000|Addition and Subtraction|Multiplication|Division|Fractions|Measurement|Time|Geometry|Data Handling'],
+['Maths',4,4,'Large Numbers|Four Operations|Factors and Multiples|Fractions|Decimals|Geometry|Perimeter and Area|Measurement|Data Handling'],
+['Maths',5,5,'Large Numbers|Four Operations|HCF and LCM|Fractions|Decimals|Angles and Geometry|Area, Perimeter and Volume|Time and Money|Data Handling'],
+['Maths',6,6,'Knowing Our Numbers|Whole Numbers|Playing with Numbers|Basic Geometrical Ideas|Integers|Fractions|Decimals|Introduction to Algebra|Ratio and Proportion|Mensuration|Data Handling'],
+['Maths',7,7,'Integers|Fractions and Decimals|Simple Equations|Lines and Angles|Triangles|Congruence|Rational Numbers|Perimeter and Area|Exponents and Powers|Algebraic Expressions|Data Handling|Symmetry'],
+['Maths',8,8,'Rational Numbers|Linear Equations in One Variable|Understanding Quadrilaterals|Squares and Square Roots|Cubes and Cube Roots|Comparing Quantities|Algebraic Expressions and Identities|Mensuration|Exponents and Powers|Factorisation|Data Handling|Direct and Inverse Proportion'],
+['Maths',9,9,'Number Systems|Polynomials|Coordinate Geometry|Linear Equations in Two Variables|Introduction to Euclid’s Geometry|Lines and Angles|Triangles|Quadrilaterals|Circles|Heron’s Formula|Surface Areas and Volumes|Statistics'],
+['Maths',11,11,'Sets|Relations and Functions|Trigonometric Functions|Complex Numbers|Linear Inequalities|Permutations and Combinations|Binomial Theorem|Sequences and Series|Straight Lines|Conic Sections|Limits and Derivatives|Statistics|Probability'],
+['Maths',12,12,'Relations and Functions|Inverse Trigonometric Functions|Matrices|Determinants|Continuity and Differentiability|Applications of Derivatives|Integrals|Applications of Integrals|Differential Equations|Vector Algebra|Three Dimensional Geometry|Linear Programming|Probability'],
+['Science',9,9,'Matter in Our Surroundings|Is Matter Around Us Pure?|Atoms and Molecules|Structure of the Atom|The Fundamental Unit of Life|Tissues|Motion|Force and Laws of Motion|Gravitation|Work and Energy|Sound|Improvement in Food Resources'],
+['English',1,5,'Alphabet and Phonics|Rhymes and Poems|Nouns|Pronouns|Verbs|Adjectives|Short Stories|Writing Simple Sentences'],
+['English',6,8,'Parts of Speech|Tenses|Prose|Poetry|Letter and Essay Writing|Comprehension|Vocabulary'],
+['English',9,12,'Prose|Poetry|Drama|Grammar and Usage|Reading Comprehension|Writing Skills (Letter, Essay, Report)'],
+['Hindi',1,5,'वर्णमाला|मात्राएँ|शब्द और वाक्य|कविता|कहानी|संज्ञा और सर्वनाम|पत्र'],
+['Hindi',6,12,'व्याकरण|गद्य|पद्य|पत्र लेखन|निबंध|अपठित गद्यांश'],
+['EVS',1,5,'My Family and Home|Plants|Animals|Food and Water|Our Body|Festivals|Transport|Weather and Seasons'],
+['Computers',1,5,'Parts of a Computer|Keyboard and Mouse|MS Paint|Using Windows|Typing Basics|Safe Use of the Internet'],
+['Computers',6,8,'Computer Fundamentals|MS Word|MS Excel|Internet Safety|Programming Basics (Scratch)|HTML Basics|Introduction to AI'],
+['Computers',9,10,'Introduction to Java|Values and Data Types|Operators|Input in Java|Conditional Statements|Loops|Classes and Objects|Methods|Arrays|Strings'],
+['Computer Science',11,12,'Python Basics|Data Types and Operators|Control Flow|Functions|Strings, Lists, Tuples, Dictionaries|File Handling|Data Structures|SQL and Databases|Computer Networks|Cybersecurity'],
+['Physics',6,8,'Measurement and Motion|Force and Pressure|Friction|Sound|Light|Heat|Energy|Electricity and Magnetism'],
+['Chemistry',6,8,'Matter and Its States|Elements, Compounds and Mixtures|Separation of Substances|Physical and Chemical Changes|Air and Water|Acids, Bases and Salts|Metals and Non-metals|Combustion|Coal and Petroleum'],
+['Biology',6,8,'Living and Non-living|Parts of a Plant|Photosynthesis|The Cell|Nutrition|Digestive System|Reproduction|Microorganisms|Conservation of Plants and Animals|Adolescence'],
+['History & Civics',6,8,'Early Humans|Indus Valley Civilisation|Vedic Age|Mauryan Empire|Gupta Age|Medieval India|The Mughals|British Rule in India|Freedom Struggle|Our Government|Local Self-Government|Democracy'],
+['Geography',6,8,'The Earth in the Solar System|Latitudes and Longitudes|Motions of the Earth|Maps|Landforms|Atmosphere|Water Bodies|Natural Vegetation|Resources|Agriculture and Industries|India: Physical Features and Climate'],
+['Physics',9,10,'Measurements|Motion in One Dimension|Laws of Motion|Fluids|Heat|Light|Sound|Electricity and Magnetism'],
+['Chemistry',9,10,'Matter|Atomic Structure|Periodic Table|Chemical Bonding|Mole and Stoichiometry|Acids, Bases and Salts|Study of Gases|Organic Chemistry'],
+['Biology',9,10,'The Cell|Tissues|Genetics|Plant Physiology|Human Systems|Pollution|Population and Health'],
+['History & Civics',9,10,'First War of Independence 1857|Growth of Nationalism|The Gandhian Era|Quit India and Independence|World Wars|United Nations|Union Legislature|Union Executive|Judiciary'],
+['Geography',9,10,'Earth as a Planet|The Geographical Grid|Climate of India|Soils|Natural Vegetation|Water Resources|Minerals and Energy|Agriculture|Industries|Transport|Waste Management'],
+['Physics',11,11,'Units and Measurement|Motion in a Straight Line|Motion in a Plane|Laws of Motion|Work, Energy and Power|Rotational Motion|Gravitation|Properties of Solids and Fluids|Thermodynamics|Kinetic Theory|Oscillations|Waves'],
+['Physics',12,12,'Electric Charges and Fields|Electrostatic Potential and Capacitance|Current Electricity|Moving Charges and Magnetism|Magnetism and Matter|Electromagnetic Induction|Alternating Current|Electromagnetic Waves|Ray Optics|Wave Optics|Dual Nature of Radiation|Atoms|Nuclei|Semiconductor Electronics'],
+['Chemistry',11,11,'Some Basic Concepts of Chemistry|Structure of Atom|Periodic Classification|Chemical Bonding|Thermodynamics|Equilibrium|Redox Reactions|Organic Chemistry Basics|Hydrocarbons'],
+['Chemistry',12,12,'Solutions|Electrochemistry|Chemical Kinetics|d- and f-Block Elements|Coordination Compounds|Haloalkanes and Haloarenes|Alcohols, Phenols and Ethers|Aldehydes, Ketones and Acids|Amines|Biomolecules'],
+['Biology',11,11,'The Living World|Biological Classification|Plant Kingdom|Animal Kingdom|Morphology of Flowering Plants|Cell: The Unit of Life|Cell Cycle|Photosynthesis|Respiration|Digestion|Breathing|Body Fluids and Circulation'],
+['Biology',12,12,'Sexual Reproduction in Flowering Plants|Human Reproduction|Reproductive Health|Heredity and Variation|Molecular Basis of Inheritance|Evolution|Human Health and Disease|Biotechnology|Ecosystem|Biodiversity'],
+['Economics',11,12,'Introduction to Economics|Consumer Behaviour|Production and Costs|Market Forms|National Income|Money and Banking|Government Budget|Balance of Payments'],
+['Accountancy',11,12,'Accounting Basics|Journal and Ledger|Trial Balance|Depreciation|Financial Statements|Partnership Accounts|Company Accounts']];
+function topics(){const k=cls+'-'+subj;if(board=='CBSE'&&CH[k])return CH[k];const t=T.find(x=>x[0]==subj&&cls>=x[1]&&cls<=x[2]);return t&&t[3].split('|')}
+const N=[
+['Class 10 · Maths','Real Numbers','<h2>Real Numbers</h2><div class="key">HCF × LCM = product of the two numbers</div><h3>Key ideas</h3><p><b>Euclid’s division lemma:</b> a = bq + r, where 0 ≤ r &lt; b. Repeat until the remainder is 0; the last divisor is the HCF.</p><p><b>Fundamental Theorem of Arithmetic:</b> every composite number has a unique prime factorisation.</p><p><b>Irrational numbers:</b> √2, √3, √5 and similar cannot be written as p/q.</p><div class="key">p/q has a terminating decimal only if the denominator’s prime factors are 2 and/or 5.</div><h3>Example</h3><p>12 = 2²×3 and 18 = 2×3². HCF = 2×3 = 6, LCM = 2²×3² = 36. Check: 6×36 = 216 = 12×18 ✓</p>'],
+['Class 10 · Science','Acids, Bases and Salts','<h2>Acids, Bases and Salts</h2><div class="key">pH 0–6 acidic · 7 neutral · 8–14 basic</div><table><tr><th>Salt</th><th>Formula</th><th>Use</th></tr><tr><td>Baking soda</td><td>NaHCO₃</td><td>Antacid, baking</td></tr><tr><td>Washing soda</td><td>Na₂CO₃·10H₂O</td><td>Cleaning, hard water</td></tr><tr><td>Bleaching powder</td><td>CaOCl₂</td><td>Disinfectant</td></tr><tr><td>Plaster of Paris</td><td>CaSO₄·½H₂O</td><td>Casts, moulds</td></tr></table><h3>Neutralisation</h3><p>Acid + Base → Salt + Water<br>HCl + NaOH → NaCl + H₂O</p><h3>Indicators</h3><p>Litmus turns red in acid and blue in base. Phenolphthalein is colourless in acid and pink in base.</p>'],
+['Class 8 · Biology','The Cell','<h2>The Cell</h2><div class="key">Robert Hooke first saw and named cells in cork in 1665.</div><table><tr><th>Part</th><th>Function</th></tr><tr><td>Cell membrane</td><td>Controls what enters and leaves</td></tr><tr><td>Nucleus</td><td>Control centre, holds DNA</td></tr><tr><td>Mitochondria</td><td>Releases energy (powerhouse)</td></tr><tr><td>Chloroplast</td><td>Photosynthesis (plants only)</td></tr><tr><td>Cell wall</td><td>Support and shape (plants only)</td></tr><tr><td>Vacuole</td><td>Stores water and food (large in plants)</td></tr></table><h3>Plant vs animal cell</h3><p>Plant cells have a cell wall, chloroplasts and a large central vacuole. Animal cells have none of these.</p>'],
+['Class 6 · Geography','Latitudes and Longitudes','<h2>Latitudes and Longitudes</h2><div class="key">Earth turns 360° in 24 hours, so 15° = 1 hour and 1° = 4 minutes.</div><table><tr><th>Line</th><th>Value</th></tr><tr><td>Equator</td><td>0° latitude</td></tr><tr><td>Tropic of Cancer</td><td>23½° N</td></tr><tr><td>Tropic of Capricorn</td><td>23½° S</td></tr><tr><td>Arctic Circle</td><td>66½° N</td></tr><tr><td>Prime Meridian</td><td>0° longitude, passes through Greenwich</td></tr></table><p><b>Indian Standard Time</b> is based on 82½° E, which passes near Prayagraj. India is 5½ hours ahead of GMT.</p>'],
+['Class 12 · Physics','Electrostatics Formulas','<h2>Electrostatics: Formula Sheet</h2><div class="key">Coulomb’s law: F = k q₁q₂ / r², with k = 9 × 10⁹ N m² C⁻²</div><table><tr><th>Quantity</th><th>Formula</th></tr><tr><td>Electric field</td><td>E = F/q = kq/r²</td></tr><tr><td>Potential</td><td>V = kq/r</td></tr><tr><td>Gauss’s law</td><td>Φ = q<sub>enc</sub>/ε₀</td></tr><tr><td>Capacitance</td><td>C = Q/V</td></tr><tr><td>Parallel plate</td><td>C = ε₀A/d</td></tr><tr><td>Series</td><td>1/C = 1/C₁ + 1/C₂</td></tr><tr><td>Parallel</td><td>C = C₁ + C₂</td></tr><tr><td>Energy stored</td><td>U = ½CV²</td></tr></table>']];
+function drawNotes(){const g=$('#ng');g.innerHTML='';N.forEach(n=>{const d=document.createElement('div');d.className='card tile';d.innerHTML='<span class="tag">'+n[0]+'</span><br>'+n[1];d.onclick=()=>{$('#rb').innerHTML=n[2];$('#rd').classList.add('on')};g.appendChild(d)})}
+const G={
+'Treaties & Battles':[['1192','Second Battle of Tarain: Muhammad Ghori defeats Prithviraj Chauhan'],['1526','First Battle of Panipat: Babur defeats Ibrahim Lodi, Mughal rule begins'],['1556','Second Battle of Panipat: Akbar’s army defeats Hemu'],['1757','Battle of Plassey: Robert Clive defeats Siraj-ud-Daulah'],['1761','Third Battle of Panipat: Ahmad Shah Abdali defeats the Marathas'],['1764','Battle of Buxar: British defeat Mir Qasim, Shuja-ud-Daula and Shah Alam II'],['1765','Treaty of Allahabad: Company gets the Diwani of Bengal, Bihar and Odisha'],['1782','Treaty of Salbai: ends the First Anglo-Maratha War'],['1792','Treaty of Seringapatam: Tipu Sultan loses half his territory'],['1802','Treaty of Bassein: Peshwa Baji Rao II accepts the Subsidiary Alliance'],['1809','Treaty of Amritsar: Ranjit Singh and the British, Sutlej as boundary'],['1816','Treaty of Sugauli: ends the Anglo-Nepalese War'],['1846','Treaty of Lahore: ends the First Anglo-Sikh War'],['1215','Magna Carta signed by King John of England'],['1494','Treaty of Tordesillas: Spain and Portugal divide the New World'],['1648','Peace of Westphalia: ends the Thirty Years’ War'],['1783','Treaty of Paris: Britain recognises American independence'],['1815','Congress of Vienna after Napoleon’s defeat at Waterloo'],['1919','Treaty of Versailles: ends WWI with Germany (28 June)'],['1945','United Nations founded on 24 October'],['1949','NATO formed']],
+'Freedom Struggle':[['1857','Revolt of 1857, the First War of Independence'],['1858','Crown takes over from the East India Company'],['1885','Indian National Congress founded'],['1905','Partition of Bengal by Lord Curzon'],['1906','Muslim League founded at Dhaka'],['1916','Lucknow Pact between Congress and Muslim League'],['1919','Jallianwala Bagh massacre (13 April) and the Rowlatt Act'],['1920','Non-Cooperation Movement begins'],['1922','Chauri Chaura incident; movement withdrawn'],['1928','Simon Commission boycotted'],['1930','Dandi March (12 March), Civil Disobedience Movement'],['1931','Gandhi–Irwin Pact'],['1932','Poona Pact between Gandhi and Ambedkar'],['1942','Quit India Movement (8 August)'],['1946','Cabinet Mission arrives'],['1947','India gains independence on 15 August'],['1950','Republic Day, Constitution comes into force on 26 January']],
+'Key Terms':[['Diwani','Right to collect land revenue'],['Subsidiary Alliance','Wellesley’s system: Indian rulers keep British troops and give up foreign policy'],['Doctrine of Lapse','Dalhousie’s policy of annexing states with no natural heir'],['Swadeshi','Using Indian-made goods and boycotting foreign ones'],['Satyagraha','Gandhi’s method of non-violent resistance'],['Renaissance','Rebirth of art and learning in Europe, 14th to 17th century'],['Feudalism','Medieval system where land was held in return for service'],['Imperialism','One country extending control over others'],['Cold War','USA–USSR rivalry without direct war, 1945–1991'],['Sovereign','Having full independent authority'],['Secular','State has no official religion'],['Plebiscite','Direct vote by people on a single question'],['Ordinance','Temporary law issued by the President when Parliament is not in session']],
+'Constitution & Civics':[['26 Nov 1949','Constitution adopted'],['26 Jan 1950','Constitution came into effect'],['Dr B.R. Ambedkar','Chairman of the Drafting Committee'],['Dr Rajendra Prasad','President of the Constituent Assembly'],['2 yrs 11 mths 18 days','Time taken to draft the Constitution'],['395 Articles','Original Constitution: 22 parts and 8 schedules'],['6 Rights','Equality, Freedom, Against Exploitation, Religion, Cultural and Educational, Constitutional Remedies'],['1976','42nd Amendment added “Socialist” and “Secular” to the Preamble'],['Lok Sabha and Rajya Sabha','The two houses of Parliament, which is bicameral']]};
+let gt='Treaties & Battles',pm=false;
+function drawGk(){const tb=$('#gtabs');tb.innerHTML='';Object.keys(G).forEach(k=>{const b=document.createElement('button');b.className='pill'+(k==gt?' on':'');b.textContent=k;b.onclick=()=>{gt=k;drawGk()};tb.appendChild(b)});const q=$('#gq').value.toLowerCase(),l=$('#gl');l.innerHTML='';G[gt].filter(x=>(x[0]+x[1]).toLowerCase().includes(q)).forEach(x=>{const d=document.createElement('div');d.className='card gi';d.innerHTML='<b class="gk">'+x[0]+'</b><span class="gd'+(pm?' hide':'')+'">'+x[1]+'</span>';d.onclick=()=>d.querySelector('.gd').classList.remove('hide');l.appendChild(d)})}
+// Add your own PDFs here: put the file in the /pdfs folder, then add a line like
+// PDFS['10|Maths|Real Numbers']='/pdfs/class10-maths-real-numbers.pdf';
+const PDFS={};
+function openChap(c){const q=encodeURIComponent(board+' class '+cls+' '+subj+' '+c),own=PDFS[cls+'|'+subj+'|'+c],ni=N.findIndex(n=>n[1]==c);
+ const off=board=='CBSE'?['📄 Official NCERT textbooks (PDF)','ncert.nic.in – free, from the government','https://ncert.nic.in/textbook.php']:['📄 CISCE syllabus and past papers','cisce.org – official ICSE board','https://cisce.org/'];
+ $('#rb').innerHTML='<h2>'+c+'</h2><p class="mu">'+board+' · Class '+cls+' · '+subj+'</p>'
+ +(own?'<a class="lk" href="'+own+'" target="_blank" rel="noopener">⬇️ Notes PDF<small>Made by StudyVerse</small></a>':'')
+ +(ni>=0?'<a class="lk" href="#" onclick="event.preventDefault();$(\'#rb\').innerHTML=N['+ni+'][2]">📝 Read notes<small>Quick exam-ready notes</small></a>':'')
+ +'<a class="lk" href="'+off[2]+'" target="_blank" rel="noopener">'+off[0]+'<small>'+off[1]+'</small></a>'
+ +'<a class="lk" href="https://www.google.com/search?q='+q+'+notes+filetype:pdf" target="_blank" rel="noopener">🔎 Find more notes and PDFs<small>Opens a Google search</small></a>'
+ +'<a class="lk" href="https://www.youtube.com/results?search_query='+q+'" target="_blank" rel="noopener">🎥 Watch video lessons<small>Opens YouTube</small></a>'
+ +'<button class="lk" onclick="aiAsk(0)">✨ AI summary of this chapter<small>Key points and an example</small></button>'
+ +'<button class="lk" onclick="aiAsk(1)">✨ AI practice questions<small>Test yourself, with answers</small></button>';
+ $('#rd').classList.add('on')}
+function aiAsk(k){$('#rd').classList.remove('on');openChat(k?'Give me 5 practice questions with answers on “'+chap+'”.':'Explain the chapter “'+chap+'” simply, with key points and one example.')}
+function drawChp(){$('#chpT').textContent=board+' · Class '+cls+' · '+subj;const el=$('#chaps');el.innerHTML='';
+ let list=topics();
+ if(!list){el.innerHTML='<div class="card">Chapters for this subject are coming soon. Meanwhile, ask the AI tutor for the chapter list or any doubt.<br><br><button class="btn" onclick="openChat(\'Give me the chapter list for '+board+' Class '+cls+' '+subj+'\')">Ask AI tutor</button></div>';return}
+ list.forEach((c,i)=>{const d=document.createElement('div');d.className='card chap';d.innerHTML='<b>'+(i+1)+'</b><span>'+c+'</span>';d.onclick=()=>{chap=c;openChap(c)};el.appendChild(d)})}
+function openChat(q){$('#panel').classList.add('open');if(q){$('#in').value=q;send()}else $('#in').focus()}
+function closeChat(){$('#panel').classList.remove('open')}
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#log').appendChild(d);$('#log').scrollTop=1e6;return d}
+async function send(){const v=$('#in').value.trim();if(!v)return;$('#in').value='';add(v,'me');hist.push({role:'user',content:v});
+ const w=add('…','bot');
+ const ctx='Student: '+board+' Class '+cls+(subj?', '+subj:'')+(chap?', chapter '+chap:'');
+ try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10),context:ctx})});
+  const j=await r.json();w.textContent=j.reply||'No reply received.';if(r.ok)hist.push({role:'assistant',content:j.reply})}
+ catch(e){w.textContent='Can’t reach the AI server. In the Claude preview this is expected. On your deployed Vercel site, check that api/chat.js is inside an “api” folder and that GEMINI_API_KEY is set, then redeploy.'}}
+$('#sd').onclick=send;$('#in').onkeydown=e=>{if(e.key=='Enter')send()};
+$('#th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+</script>
+</body>
+</html>
